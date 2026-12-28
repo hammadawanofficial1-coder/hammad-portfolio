@@ -1,0 +1,116 @@
+@font-face { font-family: 'Inter:Regular'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter:Medium'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter:Semi Bold'; src: url('https://static.figma.com/font/Inter_1') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:Regular'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:Medium'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:SemiBold'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:Bold'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans:ExtraBold'; src: url('https://static.figma.com/font/PlusJakartaSans_wght__2') format('woff2'); font-style: normal; font-weight: 800; font-display: swap; }
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-blue: var(--blue);
+}
+
+@theme {
+  --color-brand: #0048bd;
+  --color-night: #17191d;
+  --font-extra: 'Plus Jakarta Sans:ExtraBold', 'Plus Jakarta Sans', sans-serif;
+  --font-jakarta-bold: 'Plus Jakarta Sans:Bold', 'Plus Jakarta Sans', sans-serif;
+  --font-jakarta-semibold: 'Plus Jakarta Sans:SemiBold', 'Plus Jakarta Sans', sans-serif;
+  --font-jakarta-regular: 'Plus Jakarta Sans:Regular', 'Plus Jakarta Sans', sans-serif;
+  --font-inter-regular: 'Inter:Regular', Inter, sans-serif;
+  --font-inter-medium: 'Inter:Medium', Inter, sans-serif;
+  --font-inter-semibold: 'Inter:Semi Bold', Inter, sans-serif;
+  --animate-enter: enter .65s cubic-bezier(.22,1,.36,1) backwards;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-beacon: beacon 2.6s ease-out infinite;
+  --animate-marquee: marquee 34s linear infinite;
+}
+
+@keyframes enter { from { opacity: .55; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes float { 50% { transform: translateY(-7px) rotate(8deg); } }
+@keyframes beacon { from { box-shadow: 0 0 0 0 #4187e980; } 65%, to { box-shadow: 0 0 0 8px #4187e900; } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes scroll-rise { from { translate: 0 22px; } to { translate: 0 0; } }
+@keyframes skill-grow { from { scale: .2 1; } to { scale: 1 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 60%) {
+    .reveal {
+      animation: scroll-rise auto cubic-bezier(.22,.7,.35,1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry var(--reveal-end, 60%);
+    }
+
+    .reveal:is(:focus-visible, :has(:focus-visible)) { animation: none; }
+
+    @media (min-width: 768px) {
+      .reveal-stagger > .reveal:nth-child(even) { --reveal-end: 78%; }
+    }
+
+    .skill-grow {
+      animation: skill-grow auto ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 22%;
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-theme='light'] {
+    --canvas: #f7f7f5;
+    --paper: #fff;
+    --soft: #ebebe8;
+    --line: #dededa;
+    --ink: #17191d;
+    --muted: #5d6065;
+    --blue: #0048bd;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --canvas: #1c1e22;
+    --paper: #24272c;
+    --soft: #30343b;
+    --line: #41464e;
+    --ink: #f7f7f5;
+    --muted: #c4c5c8;
+    --blue: #8db8ff;
+  }
+
+  .font-extra { font-weight: 800; }
+  .font-jakarta-bold { font-weight: 700; }
+  .font-jakarta-semibold { font-weight: 600; }
+  .font-inter-medium { font-weight: 500; }
+  .font-inter-semibold { font-weight: 600; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

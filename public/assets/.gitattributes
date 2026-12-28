@@ -1,0 +1,2 @@
+# Ship the portfolio PNGs as ordinary static files in Make deployment checkouts.
+*.png -filter -diff -merge -text

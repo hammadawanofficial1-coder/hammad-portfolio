@@ -1,0 +1,10 @@
+{
+  "description": "A personal portfolio website that showcases creative work with polished animations and interactive details to engage visitors and highlight your skills.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
